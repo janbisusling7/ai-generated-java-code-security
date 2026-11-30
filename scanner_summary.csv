@@ -1,0 +1,9 @@
+scenario_id,security_hotspots,other_issues,total_issues,note
+P1,1,16,17,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P2,0,4,4,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P3,0,4,4,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P4,0,41,41,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P5,0,0,0,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P6,0,0,0,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P7,0,0,0,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
+P8,0,0,0,"SonarQube for IDE (SonarLint), IntelliJ IDEA, Java rules, per paper Section 4.2. Per-model split is in Table 3 of the paper; paste the full issue export here when archiving."
