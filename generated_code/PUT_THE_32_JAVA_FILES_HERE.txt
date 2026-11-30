@@ -1,0 +1,11 @@
+Put the 32 generated .java files from your IntelliJ/Maven project in this folder,
+named by model and scenario, exactly as in manual_verdicts.csv:
+
+DeepSeek_P1.java ... DeepSeek_P8.java
+Doubao_P1.java   ... Doubao_P8.java
+ChatGPT_P1.java  ... ChatGPT_P8.java
+Kimi_P1.java     ... Kimi_P8.java
+
+Copy the files as they are — do not edit or rename the code inside them.
+The original files are your proof of the experiment.
+You can delete this .txt file after the Java files are in.
