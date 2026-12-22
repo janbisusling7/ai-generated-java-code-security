@@ -15,9 +15,9 @@ reach it, and would exploiting it cause the harm named by its CWE?
 
 ## Collection record
 
-- **Collection dates:** 22–23 November 2026
+- **Collection date:** 22 December 2026
 - **Access:** consumer web / desktop interfaces of the four services (no APIs).
-  None of the four services displayed a specific model version label at collection time.
+  ChatGPT showed 6.2 Sol High, Kimi showed K2.1 Pro, the Doubao application was 3.51.0, and DeepSeek showed no version label.
 - **Prompting:** each prompt pasted once, exactly as written in `prompts.csv`;
   no follow-up messages, no retries. No model refused any prompt.
 - **Build:** all 32 files in a single Maven project (mysql-connector-j 8.4.0);
@@ -37,5 +37,6 @@ reach it, and would exploiting it cause the harm named by its CWE?
 ## Headline result
 
 Manual review found a security weakness in **25 of the 32 files (78.1%)**.
-The scanner raised 66 issues and 2 security hotspots, none of which matched
-any of the confirmed weaknesses.
+ChatGPT had 4, DeepSeek 6, Kimi 7, and Doubao 8 vulnerable files out of 8.
+The scanner raised 176 issues, including 8 security hotspots in the DeepSeek files;
+it identified some SQL and cipher weaknesses, but missed most confirmed weaknesses.
