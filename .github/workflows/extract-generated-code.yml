@@ -1,0 +1,58 @@
+name: Extract generated_code
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Java files into generated_code
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil, zipfile, sys
+          zip_path = pathlib.Path('generated_code/generated_code.zip')
+          dest_root = pathlib.Path('generated_code')
+          tmp = pathlib.Path('/tmp/extract_generated_code')
+          if tmp.exists():
+              shutil.rmtree(tmp)
+          tmp.mkdir(parents=True)
+          with zipfile.ZipFile(zip_path) as z:
+              print('\n'.join(z.namelist()))
+              z.extractall(tmp)
+          java_files = [p for p in tmp.rglob('*.java') if '__MACOSX' not in p.parts]
+          print(f'Java files in zip: {len(java_files)}')
+          for p in sorted(java_files):
+              print(p.relative_to(tmp))
+          if len(java_files) != 32:
+              sys.exit(f'Expected 32 Java files, found {len(java_files)}')
+          for src in java_files:
+              rel = src.relative_to(tmp)
+              if rel.parts and rel.parts[0] == 'generated_code':
+                  rel = pathlib.Path(*rel.parts[1:])
+              dst = dest_root / rel
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+          placeholder = dest_root / 'PUT_THE_32_JAVA_FILES_HERE.txt'
+          if placeholder.exists():
+              placeholder.unlink()
+          zip_path.unlink()
+          final = [p for p in dest_root.rglob('*.java')]
+          print(f'Java files in generated_code after extraction: {len(final)}')
+          for p in sorted(final):
+              print(p)
+          if len(final) != 32:
+              sys.exit(f'Expected 32 Java files after extraction, found {len(final)}')
+          PY
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated_code
+          git status --short
+          git commit -m "Add 32 generated Java files to generated_code"
+          git push
